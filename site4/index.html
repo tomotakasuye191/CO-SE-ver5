@@ -436,7 +436,7 @@
     el.dataset.id = String(product.id);
     let inner = '';
     if(opts.isBase) inner += '<span class="badge">今回の基準の商品</span>';
-    inner += '<div class="thumb"><img src="../images/' + product.image + '" alt="' + escapeHtml(product.name) + '"></div>';
+    inner += '<div class="thumb"><img src="../images/package/' + product.image + '" alt="' + escapeHtml(product.name) + '"></div>';
     inner += '<div class="pname">' + escapeHtml(product.name) + '</div>';
     inner += '<div class="attrs">';
     fieldDefs.forEach(function(pair){
@@ -738,7 +738,7 @@
       '<h2 style="font-size:1.05rem;margin:22px 0 6px;">2. 基準の商品への馴染み</h2>' +
       '<p class="fam-desc">これまでの実験で基準として表示されていた次の商品について、ふだんどのくらい馴染みがあるかをお答えください（見たことがある、買ったことがある、よく知っている、など）。</p>';
     order.forEach(function(x, idx){
-      html += '<div class="fam-card"><div class="thumb"><img src="../images/' + x.p.image + '" alt=""></div>' +
+      html += '<div class="fam-card"><div class="thumb"><img src="../images/package/' + x.p.image + '" alt=""></div>' +
         '<div class="fam-body"><div class="fam-name">' + escapeHtml(x.p.name) + '</div>' +
         '<div class="fam-scale">';
       for(let n = 1; n <= 5; n++){

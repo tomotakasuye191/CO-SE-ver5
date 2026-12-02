@@ -29,7 +29,7 @@
     var maxN = (GOOD === 'yogurt') ? 32 : 31;
     for (var i = 1; i <= maxN; i++) names.push(String(i));
     for (var j = 1; j <= 20; j++) names.push('b' + j);
-    names.forEach(function (n) { var im = new Image(); im.src = CFG.BASE_URL + 'images/' + GOOD + '/' + n + '.jpg'; });
+    names.forEach(function (n) { var im = new Image(); im.src = CFG.BASE_URL + 'images/package/' + GOOD + '/' + n + '.jpg'; });
   })();
 
   var N = DEF.design.length;

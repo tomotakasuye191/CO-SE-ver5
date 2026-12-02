@@ -539,9 +539,9 @@ window.CONJOINT_DEFS={
    "12": 0
   },
   "packageImages": [
-   "images/package/rice/1.jpg",
-   "images/package/rice/2.jpg",
-   "images/package/rice/3.jpg"
+   "images/package/package/rice/1.jpg",
+   "images/package/package/rice/2.jpg",
+   "images/package/package/rice/3.jpg"
   ],
   "toSite4": {
    "price": "price",
@@ -1107,9 +1107,9 @@ window.CONJOINT_DEFS={
   ],
   "attention": {},
   "packageImages": [
-   "images/package/wine/1.jpg",
-   "images/package/wine/2.jpg",
-   "images/package/wine/3.jpg"
+   "images/package/package/wine/1.jpg",
+   "images/package/package/wine/2.jpg",
+   "images/package/package/wine/3.jpg"
   ],
   "toSite4": {
    "price": "price",
@@ -1693,9 +1693,9 @@ window.CONJOINT_DEFS={
    "14": 2
   },
   "packageImages": [
-   "images/package/yogurt/1.jpg",
-   "images/package/yogurt/2.jpg",
-   "images/package/yogurt/3.jpg"
+   "images/package/package/yogurt/1.jpg",
+   "images/package/package/yogurt/2.jpg",
+   "images/package/package/yogurt/3.jpg"
   ],
   "toSite4": {
    "price": "price",
@@ -2252,9 +2252,9 @@ window.CONJOINT_DEFS={
   ],
   "attention": {},
   "packageImages": [
-   "images/package/chocolate/1.jpg",
-   "images/package/chocolate/2.jpg",
-   "images/package/chocolate/3.jpg"
+   "images/package/package/chocolate/1.jpg",
+   "images/package/package/chocolate/2.jpg",
+   "images/package/package/chocolate/3.jpg"
   ],
   "toSite4": {
    "price": "price",
