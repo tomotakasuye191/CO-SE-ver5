@@ -4,7 +4,7 @@
    ========================================================================= */
 window.EXP_CONFIG = {
   // Apps Script のウェブアプリURL（新しいスプレッドシート＋新しいデプロイで発行されたもの）
-  GAS_URL: "ここにver5用のGASウェブアプリURLを貼る",
+  GAS_URL: "https://script.google.com/macros/s/AKfycbyZCB6HDXA3_vfhP_Ihe-XeIVmgSgYEy84wvoifB4QMFc7V3AQkEaDfum9En-P524Gt9A/exec",
   // このサイトの公開URL（末尾スラッシュあり）
   BASE_URL: "https://tomotakasuye191.github.io/CO-SE-ver5/",
   // CO画面の制限時間（秒）。0 = 制限なし（ver2系・ver5）。ver3 は 25
