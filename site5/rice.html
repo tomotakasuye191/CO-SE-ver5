@@ -255,6 +255,8 @@
     background: var(--accent-soft);
     font-weight: 700;
   }
+  .option-card.dontknow { border-style: dashed; color: var(--ink-soft); }
+  .option-card.dontknow.selected { color: inherit; }
 
   .result-badges { display: flex; gap: 8px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
   .badge {
@@ -342,7 +344,7 @@
       <div class="progress-dot current"></div>
     </div>
     <div class="card">
-      <p class="muted">コメについての知識を問う設問です。</p>
+      <p class="muted">コメについての知識を問う設問です。分からない場合は、推測で答えず「分からない」を選んでください。</p>
       <div id="objective-list"></div>
       <div class="hint" id="objective-hint"></div>
       <div class="btn-row">
@@ -431,7 +433,7 @@ const brandQuestions = [
   {q:'「元気つくし」は主にどこの都道府県で誕生したブランド米ですか。', opts:['福岡県','佐賀県','熊本県','大分県'], correct:0}
 ];
 
-const purchaseFrequencyOptions = ['週に3回以上','週に1〜2回','月に2〜3回','月に1回程度','ほとんど購入しない'];
+const purchaseFrequencyOptions = ['ほとんど購入しない','月に1回程度','月に2〜3回','週に1〜2回','週に3回以上'];   // 並び順＝頻度が高くなる順（番号が大きいほど頻繁に購入）
 
 const state = {
   subjective: new Array(subjectiveItems.length).fill(null),
@@ -554,6 +556,20 @@ function buildMCBlock(label, item, answerArr, idx, group){
     });
     list.appendChild(card);
   });
+  // 「分からない」（当てずっぽうの回答を防ぐため）。値は選択肢の数（= 正解にならない番号）。誤答と同じく0点
+  (function(){
+    const oi = item.opts.length;
+    const card = document.createElement('div');
+    card.className = 'option-card dontknow';
+    if(answerArr[idx] === oi) card.classList.add('selected');
+    card.textContent = '分からない';
+    card.addEventListener('click', ()=>{
+      answerArr[idx] = oi;
+      document.getElementById('objective-hint').textContent = '';
+      renderObjectivePage();
+    });
+    list.appendChild(card);
+  })();
 
   block.appendChild(num);
   block.appendChild(text);
@@ -596,6 +612,7 @@ function buildRecord(){
     subjective_raw: state.subjective.slice(),
     subjective_avg: Number(subjAvg.toFixed(2)),
     purchase_frequency_index: state.purchaseFrequency,
+    purchase_frequency_score: state.purchaseFrequency + 1,   // 1〜5（5=週に3回以上、1=ほとんど購入しない）
     purchase_frequency_label: purchaseFrequencyOptions[state.purchaseFrequency],
     concept_answers: state.concept.slice(),
     concept_correct: conceptCorrect,
@@ -605,6 +622,8 @@ function buildRecord(){
     brand_correct: brandCorrect,
     brand_score: brandCorrect.reduce((a,b)=>a+b,0),
     brand_total: brandQuestions.length,
+    concept_dontknow: state.concept.filter((a,i)=> a === conceptQuestions[i].opts.length).length,
+    brand_dontknow: state.brand.filter((a,i)=> a === brandQuestions[i].opts.length).length,
     objective_total_score: conceptCorrect.reduce((a,b)=>a+b,0) + brandCorrect.reduce((a,b)=>a+b,0)
   };
 }
@@ -623,7 +642,7 @@ function sendToGAS(record, isAutoRetry){
     id: SYS.id,
     good: GOOD_CODE,
     subjectiveAvg: record.subjective_avg,
-    purchaseFrequencyIndex: record.purchase_frequency_index,
+    purchaseFrequencyScore: record.purchase_frequency_score,
     purchaseFrequencyLabel: record.purchase_frequency_label,
     conceptScore: record.concept_score,
     conceptTotal: record.concept_total,
@@ -631,6 +650,9 @@ function sendToGAS(record, isAutoRetry){
     brandTotal: record.brand_total,
     objectiveScore: record.objective_total_score,
     objectiveTotal: record.concept_total + record.brand_total,
+    conceptDontKnow: record.concept_dontknow,   // 「分からない」の数（概念知識）
+    brandDontKnow: record.brand_dontknow,       // 「分からない」の数（ブランド知識）
+    dontKnowCount: record.concept_dontknow + record.brand_dontknow,
   };
 
   fetch(GAS_URL, {
